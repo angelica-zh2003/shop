@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernway — Houseplants, Delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:        #F2F4EF;
+    --bg-panel:  #E8ECE2;
+    --ink:       #16241C;
+    --green:     #1F3A2E;
+    --green-dk:  #12231A;
+    --gold:      #C89B3C;
+    --brick:     #B8654F;
+    --line:      #D3D8CB;
+    --white:     #FCFBF7;
+    --radius:    2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* ---------- Free shipping banner ---------- */
+  .ship-banner{
+    background:var(--green-dk);
+    color:var(--white);
+    text-align:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:9px 12px;
+  }
+  .ship-banner span{ color:var(--gold); }
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 5vw;
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    letter-spacing:-.01em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    cursor:pointer;
+  }
+  .logo svg{width:22px; height:22px;}
+  nav{display:flex; gap:34px; font-size:14px; font-weight:500;}
+  nav a{ position:relative; padding-bottom:3px; }
+  nav a:hover{ color:var(--green); }
+  .cart-icon{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    border:1px solid var(--ink);
+    padding:7px 14px;
+    border-radius:20px;
+    cursor:pointer;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:40px;
+    padding:64px 5vw 70px;
+    align-items:center;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:var(--brick);
+    margin-bottom:18px;
+    display:block;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(36px,5vw,64px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    max-width:11ch;
+  }
+  .hero p{
+    margin-top:20px;
+    max-width:42ch;
+    font-size:16px;
+    line-height:1.6;
+    color:#3C4A40;
+  }
+  .hero .cta{
+    display:inline-block;
+    margin-top:30px;
+    background:var(--green);
+    color:var(--white);
+    padding:14px 28px;
+    font-size:14px;
+    font-weight:500;
+    border-radius:20px;
+    cursor:pointer;
+    border:none;
+  }
+  .hero .cta:hover{ background:var(--green-dk); }
+  .hero-art{
+    aspect-ratio:1/1;
+    background:var(--bg-panel);
+    border-radius:4px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .hero-art img{width:100%; height:100%; object-fit:cover;}
+
+  /* ---------- Section label ---------- */
+  .section-label{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding:50px 5vw 20px;
+  }
+  .section-label h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:28px;
+  }
+  .section-label span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#6B7768;
+  }
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:30px 24px;
+    padding:0 5vw 80px;
+  }
+  .card{ cursor:pointer; }
+  .card-img{
+    aspect-ratio:4/5;
+    background:var(--bg-panel);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .card-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
+  .card:hover .card-img img{ transform:scale(1.045); }
+  .tag{
+    position:absolute; top:10px; left:10px;
+    background:var(--white);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:4px 8px;
+    border-radius:12px;
+    color:var(--green-dk);
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:18px;
+    margin-bottom:4px;
+  }
+  .card .sub{ font-size:13px; color:#63705F; margin-bottom:6px; }
+  .card .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    color:var(--green-dk);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 5vw;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:#63705F;
+  }
+
+  /* ---------- Product detail page ---------- */
+  .pdp{
+    display:none;
+    padding:50px 5vw 90px;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+  }
+  .pdp.active{ display:grid; }
+  .back-link{
+    grid-column:1/-1;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:#63705F;
+    cursor:pointer;
+    margin-bottom:6px;
+  }
+  .back-link:hover{ color:var(--ink); }
+  .pdp-img{
+    aspect-ratio:4/5;
+    background:var(--bg-panel);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .pdp-img img{width:100%; height:100%; object-fit:cover;}
+  .pdp-info .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--brick);
+    display:block;
+    margin-bottom:10px;
+  }
+  .pdp-info h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:38px;
+    line-height:1.08;
+    margin-bottom:14px;
+  }
+  .pdp-info .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:20px;
+    color:var(--green-dk);
+    margin-bottom:22px;
+  }
+  .pdp-info .desc{
+    font-size:15px;
+    line-height:1.7;
+    color:#3C4A40;
+    max-width:46ch;
+    margin-bottom:28px;
+  }
+  .pdp-info .add-cart{
+    background:var(--green);
+    color:var(--white);
+    border:none;
+    padding:15px 30px;
+    font-size:14px;
+    font-weight:500;
+    border-radius:20px;
+    cursor:pointer;
+    margin-bottom:26px;
+  }
+  .pdp-info .add-cart:hover{ background:var(--green-dk); }
+  .mini-ship{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--green-dk);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:14px 0;
+  }
+
+  @media (max-width:760px){
+    header{ padding:18px 6vw; }
+    nav{ display:none; }
+    .hero{ grid-template-columns:1fr; padding:40px 6vw 50px; }
+    .grid{ padding:0 6vw 60px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:22px 16px;}
+    .section-label{ padding:40px 6vw 16px; }
+    .pdp{ grid-template-columns:1fr; padding:34px 6vw 60px; gap:26px;}
+    .pdp-info h1{ font-size:30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ship-banner">Free worldwide shipping on every order <span>· no minimum</span></div>
+
+<header>
+  <div class="logo" onclick="showHome()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c0-6 4-9 8-10-1 6-4 9-8 10Z"/><path d="M12 21c0-7-4-11-9-12 1 7 4 11 9 12Z"/><path d="M12 21V9"/></svg>
+    Fernway
+  </div>
+  <nav>
+    <a href="#" onclick="showHome();return false;">Shop</a>
+    <a href="#">Care Guides</a>
+    <a href="#">About</a>
+  </nav>
+  <div class="cart-icon">Cart (0)</div>
+</header>
+
+<!-- ============ HOME / LISTING ============ -->
+<main id="home-view">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">01 — New Season Arrivals</span>
+      <h1>Plants that make themselves at home.</h1>
+      <p>Nursery-grown, hand-selected, and shipped in breathable travel pots so every leaf arrives the way it left us — upright and unbothered.</p>
+      <button class="cta" onclick="document.getElementById('grid-anchor').scrollIntoView({behavior:'smooth'})">Browse the greenhouse</button>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1545165375-1b744b9ed444?q=80&w=1000&auto=format&fit=crop" alt="Monstera plant">
+    </div>
+  </section>
+
+  <div class="section-label" id="grid-anchor">
+    <h2>The Greenhouse</h2>
+    <span id="item-count">6 plants</span>
+  </div>
+
+  <div class="grid" id="product-grid"></div>
+
+  <footer>
+    <span>© 2026 Fernway Plant Co.</span>
+    <span>Shipped worldwide, always free.</span>
+  </footer>
+</main>
+
+<!-- ============ PRODUCT DETAIL ============ -->
+<section class="pdp" id="pdp-view">
+  <div class="back-link" onclick="showHome()">← Back to the Greenhouse</div>
+  <div class="pdp-img"><img id="pdp-image" src="" alt=""></div>
+  <div class="pdp-info">
+    <span class="eyebrow" id="pdp-tag"></span>
+    <h1 id="pdp-title"></h1>
+    <div class="price" id="pdp-price"></div>
+    <p class="desc" id="pdp-desc"></p>
+    <button class="add-cart">Add to Cart</button>
+    <div class="mini-ship">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+      Free worldwide shipping, arrives in 4–8 days
+    </div>
+  </div>
+</section>
+
+<script>
+  const products = [
+    {
+      id:1, name:"Monstera Deliciosa", tag:"Best Seller",
+      price:"$58.00",
+      img:"https://images.unsplash.com/photo-1545165375-1b744b9ed444?q=80&w=1000&auto=format&fit=crop",
+      sub:"Split-leaf, 6in pot",
+      desc:"The unmistakable split leaves everyone asks about. Easygoing, fast-growing, and happy in bright, indirect light — a forgiving first plant or a stunning addition to a growing collection."
+    },
+    {
+      id:2, name:"Fiddle Leaf Fig", tag:"Statement",
+      price:"$84.00",
+      img:"https://images.unsplash.com/photo-1508022713622-df2d99b1a934?q=80&w=1000&auto=format&fit=crop",
+      sub:"Floor plant, 10in pot",
+      desc:"Tall, sculptural, and a little dramatic — the fiddle leaf fig wants a steady spot near a bright window and rewards you with glossy, violin-shaped leaves that keep climbing."
+    },
+    {
+      id:3, name:"Pothos Marble Queen", tag:"Low Light",
+      price:"$26.00",
+      img:"https://images.unsplash.com/photo-1600411833196-7c1f6b1a8b56?q=80&w=1000&auto=format&fit=crop",
+      sub:"Trailing, 4in pot",
+      desc:"Nearly impossible to kill and endlessly trailing. Marbled cream-and-green leaves spill beautifully from a shelf, and it's just as happy under a desk lamp as a sunny sill."
+    },
+    {
+      id:4, name:"Snake Plant Laurentii", tag:"Air Purifying",
+      price:"$34.00",
+      img:"https://images.unsplash.com/photo-1572688484438-313a6e50c333?q=80&w=1000&auto=format&fit=crop",
+      sub:"Upright, 6in pot",
+      desc:"Architectural, upright, and famously low-maintenance. Thrives on neglect, tolerates almost any light, and quietly filters the air while it's at it."
+    },
+    {
+      id:5, name:"Calathea Orbifolia", tag:"Collector's Pick",
+      price:"$46.00",
+      img:"https://images.unsplash.com/photo-1463554050456-f2ed7d3fec09?q=80&w=1000&auto=format&fit=crop",
+      sub:"Patterned foliage, 5in pot",
+      desc:"Wide, silver-striped leaves that fold up at night like they're tucking themselves in. A little fussier about humidity, a lot rewarding for the effort."
+    },
+    {
+      id:6, name:"String of Pearls", tag:"Hanging",
+      price:"$22.00",
+      img:"https://images.unsplash.com/photo-1616690248363-3c65fc0da6b6?q=80&w=1000&auto=format&fit=crop",
+      sub:"Trailing succulent, 4in pot",
+      desc:"Bead-like leaves cascade over the edge of any hanging planter. A sun-loving succulent that's as fun to look at as it is to say out loud."
+    }
+  ];
+
+  const grid = document.getElementById('product-grid');
+  products.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => showProduct(p.id);
+    card.innerHTML = `
+      <div class="card-img">
+        <span class="tag">${p.tag}</span>
+        <img src="${p.img}" alt="${p.name}">
+      </div>
+      <h3>${p.name}</h3>
+      <div class="sub">${p.sub}</div>
+      <div class="price">${p.price}</div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById('item-count').textContent = products.length + ' plants';
+
+  function showProduct(id){
+    const p = products.find(x=>x.id===id);
+    if(!p) return;
+    document.getElementById('pdp-image').src = p.img;
+    document.getElementById('pdp-image').alt = p.name;
+    document.getElementById('pdp-tag').textContent = p.tag;
+    document.getElementById('pdp-title').textContent = p.name;
+    document.getElementById('pdp-price').textContent = p.price;
+    document.getElementById('pdp-desc').textContent = p.desc;
+
+    document.getElementById('home-view').style.display = 'none';
+    document.getElementById('pdp-view').classList.add('active');
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+
+  function showHome(){
+    document.getElementById('pdp-view').classList.remove('active');
+    document.getElementById('home-view').style.display = 'block';
+    window.scrollTo({top:0, behavior:'instant'});
+  }
+</script>
+
+</body>
+</html>
