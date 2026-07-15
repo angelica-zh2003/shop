@@ -3,27 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fernway — Houseplants, Delivered</title>
+<title>Verrière — Fine Jewelry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:        #F2F4EF;
-    --bg-panel:  #E8ECE2;
-    --ink:       #16241C;
-    --green:     #1F3A2E;
-    --green-dk:  #12231A;
-    --gold:      #C89B3C;
-    --brick:     #B8654F;
-    --line:      #D3D8CB;
-    --white:     #FCFBF7;
-    --radius:    2px;
+    --bg:      #FAF8F4;
+    --panel:   #F1ECE3;
+    --ink:     #14120F;
+    --ink-soft:#5B564C;
+    --gold:    #A9843F;
+    --gold-lt: #C9A661;
+    --line:    #DED6C6;
+    --white:   #FFFFFF;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
     background:var(--bg);
     color:var(--ink);
-    font-family:'Work Sans', sans-serif;
+    font-family:'Jost', sans-serif;
+    font-weight:300;
     -webkit-font-smoothing:antialiased;
   }
   a{color:inherit; text-decoration:none;}
@@ -31,104 +30,96 @@
 
   /* ---------- Free shipping banner ---------- */
   .ship-banner{
-    background:var(--green-dk);
-    color:var(--white);
+    background:var(--ink);
+    color:var(--gold-lt);
     text-align:center;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    letter-spacing:.08em;
+    font-family:'Jost', sans-serif;
+    font-size:11px;
+    letter-spacing:.22em;
     text-transform:uppercase;
-    padding:9px 12px;
+    padding:11px 12px;
   }
-  .ship-banner span{ color:var(--gold); }
+  .ship-banner span{ color:var(--white); }
 
   /* ---------- Header ---------- */
   header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:22px 5vw;
+    padding:26px 6vw;
     border-bottom:1px solid var(--line);
   }
   .logo{
-    font-family:'Fraunces', serif;
-    font-weight:600;
-    font-size:26px;
-    letter-spacing:-.01em;
-    display:flex;
-    align-items:center;
-    gap:8px;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:30px;
+    letter-spacing:.06em;
     cursor:pointer;
   }
-  .logo svg{width:22px; height:22px;}
-  nav{display:flex; gap:34px; font-size:14px; font-weight:500;}
-  nav a{ position:relative; padding-bottom:3px; }
-  nav a:hover{ color:var(--green); }
+  nav{display:flex; gap:40px; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  nav a{ position:relative; padding-bottom:4px; }
+  nav a:hover{ color:var(--gold); }
   .cart-icon{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
     border:1px solid var(--ink);
-    padding:7px 14px;
-    border-radius:20px;
+    padding:9px 18px;
     cursor:pointer;
   }
+  .cart-icon:hover{ background:var(--ink); color:var(--white); }
 
   /* ---------- Hero ---------- */
   .hero{
     display:grid;
-    grid-template-columns:1.1fr .9fr;
-    gap:40px;
-    padding:64px 5vw 70px;
+    grid-template-columns:.85fr 1.15fr;
     align-items:center;
     border-bottom:1px solid var(--line);
   }
+  .hero-copy{
+    padding:60px 6vw;
+  }
   .hero .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
+    font-size:11px;
     text-transform:uppercase;
-    letter-spacing:.14em;
-    color:var(--brick);
-    margin-bottom:18px;
+    letter-spacing:.24em;
+    color:var(--gold);
+    margin-bottom:22px;
     display:block;
   }
   .hero h1{
-    font-family:'Fraunces', serif;
-    font-weight:500;
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
     font-style:italic;
-    font-size:clamp(36px,5vw,64px);
-    line-height:1.05;
-    letter-spacing:-.01em;
-    max-width:11ch;
+    font-size:clamp(38px,4.6vw,60px);
+    line-height:1.12;
+    max-width:12ch;
   }
   .hero p{
-    margin-top:20px;
-    max-width:42ch;
-    font-size:16px;
-    line-height:1.6;
-    color:#3C4A40;
+    margin-top:22px;
+    max-width:38ch;
+    font-size:15px;
+    line-height:1.8;
+    color:var(--ink-soft);
   }
   .hero .cta{
     display:inline-block;
-    margin-top:30px;
-    background:var(--green);
-    color:var(--white);
-    padding:14px 28px;
-    font-size:14px;
-    font-weight:500;
-    border-radius:20px;
-    cursor:pointer;
+    margin-top:34px;
+    background:transparent;
+    color:var(--ink);
+    padding:14px 0;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
     border:none;
+    border-bottom:1px solid var(--ink);
+    cursor:pointer;
   }
-  .hero .cta:hover{ background:var(--green-dk); }
+  .hero .cta:hover{ color:var(--gold); border-color:var(--gold); }
   .hero-art{
-    aspect-ratio:1/1;
-    background:var(--bg-panel);
-    border-radius:4px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    aspect-ratio:5/6;
     overflow:hidden;
-    position:relative;
+    background:var(--panel);
   }
   .hero-art img{width:100%; height:100%; object-fit:cover;}
 
@@ -137,219 +128,219 @@
     display:flex;
     align-items:baseline;
     justify-content:space-between;
-    padding:50px 5vw 20px;
+    padding:64px 6vw 26px;
   }
   .section-label h2{
-    font-family:'Fraunces', serif;
+    font-family:'Cormorant Garamond', serif;
     font-weight:500;
-    font-size:28px;
+    font-size:32px;
+    letter-spacing:.02em;
   }
   .section-label span{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:#6B7768;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
   }
 
   /* ---------- Product grid ---------- */
   .grid{
     display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
-    gap:30px 24px;
-    padding:0 5vw 80px;
+    grid-template-columns:repeat(auto-fill, minmax(250px,1fr));
+    gap:2px;
+    background:var(--line);
+    margin:0 6vw 90px;
+    border:1px solid var(--line);
   }
-  .card{ cursor:pointer; }
+  .card{ cursor:pointer; background:var(--bg); padding-bottom:26px;}
   .card-img{
     aspect-ratio:4/5;
-    background:var(--bg-panel);
-    border-radius:3px;
+    background:var(--panel);
     overflow:hidden;
-    margin-bottom:14px;
+    margin-bottom:20px;
     position:relative;
   }
-  .card-img img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease;}
-  .card:hover .card-img img{ transform:scale(1.045); }
+  .card-img img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .card:hover .card-img img{ transform:scale(1.04); }
   .tag{
-    position:absolute; top:10px; left:10px;
-    background:var(--white);
-    font-family:'IBM Plex Mono', monospace;
+    position:absolute; top:14px; left:14px;
     font-size:10px;
+    letter-spacing:.14em;
     text-transform:uppercase;
-    letter-spacing:.06em;
-    padding:4px 8px;
-    border-radius:12px;
-    color:var(--green-dk);
+    color:var(--gold);
+    background:var(--white);
+    padding:5px 10px;
   }
   .card h3{
-    font-family:'Fraunces', serif;
+    font-family:'Cormorant Garamond', serif;
     font-weight:500;
-    font-size:18px;
-    margin-bottom:4px;
+    font-size:21px;
+    margin:0 22px 6px;
   }
-  .card .sub{ font-size:13px; color:#63705F; margin-bottom:6px; }
+  .card .sub{ font-size:12px; color:var(--ink-soft); margin:0 22px 10px; letter-spacing:.03em;}
   .card .price{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:14px;
-    color:var(--green-dk);
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--ink);
+    margin:0 22px;
   }
 
   /* ---------- Footer ---------- */
   footer{
     border-top:1px solid var(--line);
-    padding:40px 5vw;
+    padding:44px 6vw;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    font-size:13px;
-    color:#63705F;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
   }
 
   /* ---------- Product detail page ---------- */
   .pdp{
     display:none;
-    padding:50px 5vw 90px;
+    padding:56px 6vw 100px;
     grid-template-columns:1fr 1fr;
-    gap:60px;
+    gap:70px;
   }
   .pdp.active{ display:grid; }
   .back-link{
     grid-column:1/-1;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
+    font-size:11px;
+    letter-spacing:.16em;
     text-transform:uppercase;
-    letter-spacing:.08em;
-    color:#63705F;
+    color:var(--ink-soft);
     cursor:pointer;
     margin-bottom:6px;
   }
-  .back-link:hover{ color:var(--ink); }
+  .back-link:hover{ color:var(--gold); }
   .pdp-img{
     aspect-ratio:4/5;
-    background:var(--bg-panel);
-    border-radius:3px;
+    background:var(--panel);
     overflow:hidden;
   }
   .pdp-img img{width:100%; height:100%; object-fit:cover;}
   .pdp-info .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
+    font-size:11px;
     text-transform:uppercase;
-    letter-spacing:.1em;
-    color:var(--brick);
+    letter-spacing:.2em;
+    color:var(--gold);
     display:block;
-    margin-bottom:10px;
-  }
-  .pdp-info h1{
-    font-family:'Fraunces', serif;
-    font-weight:500;
-    font-size:38px;
-    line-height:1.08;
     margin-bottom:14px;
   }
+  .pdp-info h1{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:42px;
+    line-height:1.1;
+    margin-bottom:18px;
+  }
   .pdp-info .price{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:20px;
-    color:var(--green-dk);
-    margin-bottom:22px;
+    font-size:17px;
+    letter-spacing:.06em;
+    color:var(--ink);
+    margin-bottom:28px;
   }
   .pdp-info .desc{
     font-size:15px;
-    line-height:1.7;
-    color:#3C4A40;
-    max-width:46ch;
-    margin-bottom:28px;
+    line-height:1.85;
+    color:var(--ink-soft);
+    max-width:44ch;
+    margin-bottom:32px;
   }
   .pdp-info .add-cart{
-    background:var(--green);
+    background:var(--ink);
     color:var(--white);
     border:none;
-    padding:15px 30px;
-    font-size:14px;
-    font-weight:500;
-    border-radius:20px;
+    padding:16px 36px;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
     cursor:pointer;
-    margin-bottom:26px;
+    margin-bottom:30px;
   }
-  .pdp-info .add-cart:hover{ background:var(--green-dk); }
+  .pdp-info .add-cart:hover{ background:var(--gold); }
   .mini-ship{
     display:flex;
     align-items:center;
-    gap:8px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12px;
-    color:var(--green-dk);
+    gap:10px;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink);
     border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
-    padding:14px 0;
+    padding:16px 0;
   }
 
   @media (max-width:760px){
-    header{ padding:18px 6vw; }
+    header{ padding:20px 6vw; }
     nav{ display:none; }
-    .hero{ grid-template-columns:1fr; padding:40px 6vw 50px; }
-    .grid{ padding:0 6vw 60px; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:22px 16px;}
-    .section-label{ padding:40px 6vw 16px; }
-    .pdp{ grid-template-columns:1fr; padding:34px 6vw 60px; gap:26px;}
-    .pdp-info h1{ font-size:30px; }
+    .hero{ grid-template-columns:1fr; }
+    .hero-art{ order:-1; aspect-ratio:1/1; }
+    .hero-copy{ padding:40px 6vw; }
+    .grid{ margin:0 6vw 60px; grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}
+    .section-label{ padding:44px 6vw 18px; }
+    .pdp{ grid-template-columns:1fr; padding:36px 6vw 60px; gap:28px;}
+    .pdp-info h1{ font-size:32px; }
   }
 </style>
 </head>
 <body>
 
-<div class="ship-banner">Free worldwide shipping on every order <span>· no minimum</span></div>
+<div class="ship-banner">Complimentary worldwide shipping <span>· every order, every time</span></div>
 
 <header>
-  <div class="logo" onclick="showHome()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c0-6 4-9 8-10-1 6-4 9-8 10Z"/><path d="M12 21c0-7-4-11-9-12 1 7 4 11 9 12Z"/><path d="M12 21V9"/></svg>
-    Fernway
-  </div>
+  <div class="logo" onclick="showHome()">VERRIÈRE</div>
   <nav>
     <a href="#" onclick="showHome();return false;">Shop</a>
-    <a href="#">Care Guides</a>
-    <a href="#">About</a>
+    <a href="#">Collections</a>
+    <a href="#">The Atelier</a>
   </nav>
-  <div class="cart-icon">Cart (0)</div>
+  <div class="cart-icon">Bag (0)</div>
 </header>
 
 <!-- ============ HOME / LISTING ============ -->
 <main id="home-view">
   <section class="hero">
-    <div>
-      <span class="eyebrow">01 — New Season Arrivals</span>
-      <h1>Plants that make themselves at home.</h1>
-      <p>Nursery-grown, hand-selected, and shipped in breathable travel pots so every leaf arrives the way it left us — upright and unbothered.</p>
-      <button class="cta" onclick="document.getElementById('grid-anchor').scrollIntoView({behavior:'smooth'})">Browse the greenhouse</button>
+    <div class="hero-copy">
+      <span class="eyebrow">The Autumn Edit</span>
+      <h1>Jewelry for the way light moves.</h1>
+      <p>Each piece is cast in solid gold and finished by hand in our Antwerp atelier — designed to be worn every day, and kept for every one after.</p>
+      <button class="cta" onclick="document.getElementById('grid-anchor').scrollIntoView({behavior:'smooth'})">Explore the Collection</button>
     </div>
     <div class="hero-art">
-      <img src="https://images.unsplash.com/photo-1545165375-1b744b9ed444?q=80&w=1000&auto=format&fit=crop" alt="Monstera plant">
+      <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?q=80&w=1200&auto=format&fit=crop" alt="Gold jewelry on display">
     </div>
   </section>
 
   <div class="section-label" id="grid-anchor">
-    <h2>The Greenhouse</h2>
-    <span id="item-count">6 plants</span>
+    <h2>Signature Pieces</h2>
+    <span id="item-count">6 pieces</span>
   </div>
 
   <div class="grid" id="product-grid"></div>
 
   <footer>
-    <span>© 2026 Fernway Plant Co.</span>
-    <span>Shipped worldwide, always free.</span>
+    <span>© 2026 Verrière Fine Jewelry</span>
+    <span>Complimentary shipping, worldwide.</span>
   </footer>
 </main>
 
 <!-- ============ PRODUCT DETAIL ============ -->
 <section class="pdp" id="pdp-view">
-  <div class="back-link" onclick="showHome()">← Back to the Greenhouse</div>
+  <div class="back-link" onclick="showHome()">← Back to Signature Pieces</div>
   <div class="pdp-img"><img id="pdp-image" src="" alt=""></div>
   <div class="pdp-info">
     <span class="eyebrow" id="pdp-tag"></span>
     <h1 id="pdp-title"></h1>
     <div class="price" id="pdp-price"></div>
     <p class="desc" id="pdp-desc"></p>
-    <button class="add-cart">Add to Cart</button>
+    <button class="add-cart">Add to Bag</button>
     <div class="mini-ship">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
-      Free worldwide shipping, arrives in 4–8 days
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+      Complimentary worldwide shipping, 4–8 days
     </div>
   </div>
 </section>
@@ -357,46 +348,46 @@
 <script>
   const products = [
     {
-      id:1, name:"Monstera Deliciosa", tag:"Best Seller",
-      price:"$58.00",
-      img:"https://images.unsplash.com/photo-1545165375-1b744b9ed444?q=80&w=1000&auto=format&fit=crop",
-      sub:"Split-leaf, 6in pot",
-      desc:"The unmistakable split leaves everyone asks about. Easygoing, fast-growing, and happy in bright, indirect light — a forgiving first plant or a stunning addition to a growing collection."
+      id:1, name:"Aurelia Signet Ring", tag:"Solid Gold",
+      price:"$1,240",
+      img:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1000&auto=format&fit=crop",
+      sub:"18k yellow gold",
+      desc:"A modern take on the archetypal signet, cast in solid 18k gold with a hand-polished face left bare for engraving. Weighted to sit heavy on the hand without ever feeling loud."
     },
     {
-      id:2, name:"Fiddle Leaf Fig", tag:"Statement",
-      price:"$84.00",
-      img:"https://images.unsplash.com/photo-1508022713622-df2d99b1a934?q=80&w=1000&auto=format&fit=crop",
-      sub:"Floor plant, 10in pot",
-      desc:"Tall, sculptural, and a little dramatic — the fiddle leaf fig wants a steady spot near a bright window and rewards you with glossy, violin-shaped leaves that keep climbing."
+      id:2, name:"Ondine Chain Necklace", tag:"New",
+      price:"$980",
+      img:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=1000&auto=format&fit=crop",
+      sub:"18k gold vermeil, 18in",
+      desc:"A fine curb chain with an irregular, hand-linked rhythm that catches light differently from every angle. Layers effortlessly or wears alone as a single quiet statement."
     },
     {
-      id:3, name:"Pothos Marble Queen", tag:"Low Light",
-      price:"$26.00",
-      img:"https://images.unsplash.com/photo-1600411833196-7c1f6b1a8b56?q=80&w=1000&auto=format&fit=crop",
-      sub:"Trailing, 4in pot",
-      desc:"Nearly impossible to kill and endlessly trailing. Marbled cream-and-green leaves spill beautifully from a shelf, and it's just as happy under a desk lamp as a sunny sill."
+      id:3, name:"Solene Hoop Earrings", tag:"Everyday",
+      price:"$420",
+      img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?q=80&w=1000&auto=format&fit=crop",
+      sub:"14k gold, 22mm",
+      desc:"A slim, architectural hoop with a click-lock closure built for daily wear. Substantial enough to feel intentional, light enough to forget you're wearing it."
     },
     {
-      id:4, name:"Snake Plant Laurentii", tag:"Air Purifying",
-      price:"$34.00",
-      img:"https://images.unsplash.com/photo-1572688484438-313a6e50c333?q=80&w=1000&auto=format&fit=crop",
-      sub:"Upright, 6in pot",
-      desc:"Architectural, upright, and famously low-maintenance. Thrives on neglect, tolerates almost any light, and quietly filters the air while it's at it."
+      id:4, name:"Marguerite Tennis Bracelet", tag:"Bestseller",
+      price:"$1,860",
+      img:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?q=80&w=1000&auto=format&fit=crop",
+      sub:"18k gold, lab diamonds",
+      desc:"Bead-set lab-grown diamonds in a continuous line of 18k gold, finished with a hidden box clasp for a seamless silhouette from every angle."
     },
     {
-      id:5, name:"Calathea Orbifolia", tag:"Collector's Pick",
-      price:"$46.00",
-      img:"https://images.unsplash.com/photo-1463554050456-f2ed7d3fec09?q=80&w=1000&auto=format&fit=crop",
-      sub:"Patterned foliage, 5in pot",
-      desc:"Wide, silver-striped leaves that fold up at night like they're tucking themselves in. A little fussier about humidity, a lot rewarding for the effort."
+      id:5, name:"Isolde Pearl Pendant", tag:"Limited",
+      price:"$560",
+      img:"https://images.unsplash.com/photo-1599643477877-530eb83abc8e?q=80&w=1000&auto=format&fit=crop",
+      sub:"Freshwater pearl, 18k gold",
+      desc:"A single baroque freshwater pearl suspended from a fine gold bail, chosen for its imperfect, organic shape. No two pendants are exactly alike."
     },
     {
-      id:6, name:"String of Pearls", tag:"Hanging",
-      price:"$22.00",
-      img:"https://images.unsplash.com/photo-1616690248363-3c65fc0da6b6?q=80&w=1000&auto=format&fit=crop",
-      sub:"Trailing succulent, 4in pot",
-      desc:"Bead-like leaves cascade over the edge of any hanging planter. A sun-loving succulent that's as fun to look at as it is to say out loud."
+      id:6, name:"Celeste Stacking Bands", tag:"Set of 3",
+      price:"$690",
+      img:"https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?q=80&w=1000&auto=format&fit=crop",
+      sub:"14k gold, mixed textures",
+      desc:"Three slender bands — polished, hammered, and twisted — designed to be worn together or separately across the hand for a considered, undone stack."
     }
   ];
 
@@ -416,7 +407,7 @@
     `;
     grid.appendChild(card);
   });
-  document.getElementById('item-count').textContent = products.length + ' plants';
+  document.getElementById('item-count').textContent = products.length + ' pieces';
 
   function showProduct(id){
     const p = products.find(x=>x.id===id);
